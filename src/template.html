@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnknownOS — unofficial LineageOS-based ROM</title>
+<style>
+  :root { --cyan:#00e6e6; --red:#ff003c; --text:#e8e8ee; --dim:#9a9aa8; --card:#0d0d12; --line:#22222c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:#000; color:var(--text); font:16px/1.6 system-ui, sans-serif; }
+  h1, h2, .mono { font-family:ui-monospace, "DejaVu Sans Mono", Menlo, monospace; }
+  section { max-width:900px; margin:0 auto; padding:72px 20px; }
+  h2 { font-size:1.6rem; margin-bottom:24px; }
+  h2::before { content:"> "; color:var(--cyan); }
+  .hero { min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  h1 { font-size:clamp(2.2rem, 11vw, 5.5rem); text-shadow:-3px 0 var(--cyan), 3px 0 var(--red); position:relative; }
+  h1::before, h1::after { content:attr(data-text); position:absolute; inset:0; opacity:0; }
+  h1::before { color:var(--cyan); animation:slice 4s steps(1) infinite; }
+  h1::after { color:var(--red); animation:slice 4s steps(1) .13s infinite; }
+  @keyframes slice {
+    0%, 100% { opacity:0; }
+    88% { opacity:1; clip-path:inset(15% 0 60% 0); transform:translateX(-9px); }
+    92% { opacity:1; clip-path:inset(62% 0 12% 0); transform:translateX(10px); }
+    96% { opacity:0; }
+  }
+  .hero p { color:var(--dim); margin:16px 0 32px; max-width:520px; }
+  .badge { border:1px solid var(--line); border-radius:99px; padding:4px 14px; font-size:.8rem; color:var(--cyan); margin-bottom:24px; }
+  .btn { display:inline-block; padding:14px 34px; border:1px solid var(--cyan); border-radius:8px; color:var(--text); text-decoration:none; font-weight:600; box-shadow:4px 4px 0 var(--red); }
+  .btn:hover, .btn:focus-visible { background:var(--cyan); color:#000; }
+  .note { font-size:.85rem; color:var(--dim); margin-top:18px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .card h3 { color:var(--cyan); font-size:1rem; margin-bottom:6px; }
+  video { width:100%; border:1px solid var(--line); border-radius:12px; margin-bottom:16px; display:block; }
+  .shots { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+  figure { width:min(250px, 100%); text-align:center; align-self:center; }
+  figure img { width:100%; border:1px solid var(--line); border-radius:24px; display:block; }
+  figcaption { color:var(--dim); font-size:.85rem; margin-top:8px; }
+  ol, ul { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--cyan); }
+  .warn { border-left:3px solid var(--red); padding:12px 16px; background:var(--card); margin-bottom:20px; }
+  footer { border-top:1px solid var(--line); text-align:center; color:var(--dim); font-size:.85rem; padding:32px 20px; }
+  @media (prefers-reduced-motion:reduce) { h1::before, h1::after { animation:none; } html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <span class="badge">In development</span>
+  <h1 data-text="UnknownOS">UnknownOS</h1>
+  <p>An unofficial, open-source custom ROM based on LineageOS 24.0 (Android 17). First target: Google Pixel 8.</p>
+  <a class="btn" href="#download">Download</a>
+  <p class="note"><a href="#features">Scroll to explore</a></p>
+</section>
+
+<section id="features">
+  <h2>Features</h2>
+  <video src="data:video/mp4;base64,{{VIDEO}}" autoplay muted loop playsinline></video>
+  <div class="grid">
+    <div class="card"><h3>Glitch boot animation</h3>Scrambled symbols unlock into the UnknownOS name.</div>
+    <div class="card"><h3>Custom wallpaper</h3>Pure black with cyan and red glitch lines.</div>
+    <div class="card"><h3>Dark by default</h3>Dark mode out of the box, as in LineageOS.</div>
+    <div class="card"><h3>No Google apps bundled</h3>A clean system. Add-on GApps support is planned and not yet tested.</div>
+  </div>
+</section>
+
+<section id="preview">
+  <h2>Screenshots</h2>
+  <div class="shots">
+    <figure><img src="data:image/jpeg;base64,{{SHOT_WELCOME}}" alt="UnknownOS welcome screen"><figcaption>Setup welcome screen</figcaption></figure>
+    <figure><img src="data:image/jpeg;base64,{{SHOT_HOME}}" alt="UnknownOS home screen"><figcaption>Wallpaper and clock</figcaption></figure>
+    <figure><img src="data:image/jpeg;base64,{{SHOT_ABOUT}}" alt="About phone showing the UnknownOS version"><figcaption>About phone</figcaption></figure>
+  </div>
+  <p class="note" style="text-align:center">Captured on the Android emulator.</p>
+</section>
+
+<section id="install">
+  <h2>Installation</h2>
+  <div class="warn">Unlocking the bootloader <strong>erases all data</strong>. Back up first. Flashing is at your own risk.</div>
+  <ol>
+    <li>Check that your device is a Google Pixel 8 (codename <span class="mono">shiba</span>).</li>
+    <li>Follow the prerequisites in the <a href="https://wiki.lineageos.org/devices/shiba/install/">LineageOS install guide for shiba</a>.</li>
+    <li>UnknownOS-specific steps will be published with the first release.</li>
+  </ol>
+</section>
+
+<section id="gapps">
+  <h2>Google apps (optional)</h2>
+  <p style="margin-bottom:16px">UnknownOS ships without Google apps. If you want them, you can add any GApps package built for <strong>Android 17</strong> and your device (Pixel 8: arm64).</p>
+  <ul>
+    <li><a href="https://nikgapps.com/downloads">NikGapps</a>: several sizes. In the Android 17 release of November 19, 2026, <strong>Core, CoreGo, Basic and Go</strong> do not include Google's setup wizard; <strong>Omni, Stock and Full</strong> do. Stock and Full also include Pixel Launcher. Check the app list of the release you download.</li>
+    <li><a href="https://gitlab.com/MindTheGapps/vendor_gapps">MindTheGapps</a>: the package LineageOS users commonly choose.</li>
+  </ul>
+  <div class="warn" style="margin-top:16px"><strong>Tested with:</strong> nothing yet. The exact package and version will be listed here after testing. GApps are third-party software; install them at your own risk.</div>
+</section>
+
+<section id="download" style="text-align:center">
+  <h2>Download</h2>
+  <p style="margin-bottom:24px">No public release yet. Source code and builds will be published on GitHub.</p>
+  <a class="btn" href="https://github.com/UnknownOS-Project">UnknownOS on GitHub</a>
+</section>
+
+<section id="contributors" style="text-align:center">
+  <h2>Contributors</h2>
+  <canvas id="cloud" role="img" aria-label="UnknownOS logo made of contributor names" style="width:100%;display:block;margin-bottom:24px"></canvas>
+  <div class="grid">
+    <div class="card"><h3>frs49</h3>Founder and developer</div>
+    <div class="card"><h3>Claude</h3>AI assistant (Anthropic)</div>
+    <div class="card"><h3>You?</h3>Testers, designers and translators are welcome.</div>
+  </div>
+</section>
+
+<footer>
+  UnknownOS is an unofficial project, not affiliated with or endorsed by LineageOS or Google.<br>
+  Based on LineageOS and the Android Open Source Project.
+</footer>
+
+<script>
+// Add new contributors here; the logo is rebuilt from this list.
+const NAMES = ["frs49", "Claude"];
+function drawCloud() {
+  const c = document.getElementById("cloud");
+  const w = c.clientWidth, h = w * 0.8, r = window.devicePixelRatio || 1;
+  c.width = w * r; c.height = h * r;
+  const ctx = c.getContext("2d"); ctx.scale(r, r);
+  const size = Math.max(4.5, w / 125);
+  ctx.font = "bold " + size + "px monospace"; ctx.textBaseline = "top";
+  let seed = 49;
+  const rand = n => (seed = (seed * 16807) % 2147483647) % n;
+  const symbols = "#$&*<>=+-?/01XZ";
+  for (let y = 0; y < h; y += size) {
+    for (let x = -rand(30); x < w; ) {
+      const isName = rand(3) > 0;
+      const word = isName ? NAMES[rand(NAMES.length)] : symbols[rand(symbols.length)] + symbols[rand(symbols.length)];
+      ctx.fillStyle = !isName ? "#5a5a6a" : ["#00e6e6", "#ff003c", "#ffffff"][rand(3)];
+      ctx.fillText(word, x, y);
+      x += ctx.measureText(word + " ").width;
+    }
+  }
+  const mask = document.createElement("canvas");
+  mask.width = c.width; mask.height = c.height;
+  const m = mask.getContext("2d"); m.scale(r, r);
+  m.textAlign = "center"; m.textBaseline = "middle"; m.fillStyle = "#fff";
+  m.font = "bold 100px monospace";
+  const fs = Math.min(100 * w * 0.96 / (m.measureText("Unknown").width + 60), h * 0.45);
+  m.font = "bold " + fs + "px monospace";
+  m.letterSpacing = fs * 0.1 + "px";
+  for (const [t, y] of [["Unknown", h * 0.28], ["OS", h * 0.73]]) {
+    m.save(); m.translate(w / 2 + fs * 0.05, y); m.scale(1, 1.45); m.fillText(t, 0, 0); m.restore();
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = "destination-in";
+  ctx.drawImage(mask, 0, 0);
+  // faint solid letters behind the names keep the logo readable on small screens
+  ctx.globalCompositeOperation = "destination-over"; ctx.globalAlpha = 0.28;
+  ctx.drawImage(mask, 0, 0);
+  ctx.globalAlpha = 1;
+}
+let lastWidth = 0;
+addEventListener("resize", () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; drawCloud(); } });
+lastWidth = innerWidth; drawCloud();
+</script>
+
+</body>
+</html>

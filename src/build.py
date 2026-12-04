@@ -1,0 +1,6 @@
+import base64, pathlib
+src = pathlib.Path(__file__).parent
+html = (src / "template.html").read_text()
+for key, name in (("VIDEO", "boot.mp4"), ("SHOT_WELCOME", "shot_welcome.jpg"), ("SHOT_HOME", "shot_home.jpg"), ("SHOT_ABOUT", "shot_about.jpg")):
+    html = html.replace("{{%s}}" % key, base64.b64encode((src / name).read_bytes()).decode())
+(src.parent / "index.html").write_text(html)
