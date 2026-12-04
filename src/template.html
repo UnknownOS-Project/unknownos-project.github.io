@@ -33,8 +33,9 @@
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
   .card h3 { color:var(--cyan); font-size:1rem; margin-bottom:6px; }
   video { width:100%; border:1px solid var(--line); border-radius:12px; margin-bottom:16px; display:block; }
-  .shots { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
-  figure { width:min(250px, 100%); text-align:center; align-self:center; }
+  .shots { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:20px; }
+  @media (max-width:700px) { .shots { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; } }
+  figure { margin:0; min-width:0; text-align:center; align-self:center; }
   figure img { width:100%; border:1px solid var(--line); border-radius:24px; display:block; }
   figcaption { color:var(--dim); font-size:.85rem; margin-top:8px; }
   ol, ul { padding-left:22px; }
@@ -69,6 +70,7 @@
 <section id="preview">
   <h2>Screenshots</h2>
   <div class="shots">
+    <figure><img src="data:image/jpeg;base64,{{SHOT_BOOT}}" alt="UnknownOS boot animation"><figcaption>Boot animation</figcaption></figure>
     <figure><img src="data:image/jpeg;base64,{{SHOT_WELCOME}}" alt="UnknownOS welcome screen"><figcaption>Setup welcome screen</figcaption></figure>
     <figure><img src="data:image/jpeg;base64,{{SHOT_HOME}}" alt="UnknownOS home screen"><figcaption>Wallpaper and clock</figcaption></figure>
     <figure><img src="data:image/jpeg;base64,{{SHOT_ABOUT}}" alt="About phone showing the UnknownOS version"><figcaption>About phone</figcaption></figure>
