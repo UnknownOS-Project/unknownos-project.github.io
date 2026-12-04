@@ -38,7 +38,6 @@
   figure { margin:0; min-width:0; text-align:center; align-self:center; }
   figure img { width:100%; border:1px solid var(--line); border-radius:24px; display:block; }
   .split { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 300px); gap:20px; align-items:start; }
-  .stack { display:grid; gap:16px; }
   @media (max-width:700px) { .split { grid-template-columns:minmax(0, 1fr); } .split figure { width:min(300px, 100%); justify-self:center; } }
   figcaption { color:var(--dim); font-size:.85rem; margin-top:8px; }
   ol, ul { padding-left:22px; }
@@ -74,12 +73,12 @@
   <h2>A privacy-focused ROM</h2>
   <p style="margin-bottom:16px"><span class="badge">Coming with the first zip</span></p>
   <div class="split">
-    <div class="stack">
-      <div class="card"><h3>Private DNS</h3>Encrypted DNS through <a href="https://quad9.net/">Quad9</a>, a non-profit, set up out of the box. You can change it in Settings.</div>
-      <div class="card"><h3>Tor Browser preinstalled</h3>The official, unmodified app from the <a href="https://www.torproject.org/">Tor Project</a>.</div>
-      <div class="card"><h3>No Google apps by default</h3>Google apps stay your own choice.</div>
-    </div>
+    <div class="card"><h3>Private DNS</h3>Encrypted DNS through <a href="https://quad9.net/">Quad9</a>, a non-profit, set up out of the box. You can change it in Settings.</div>
     <figure><img src="data:image/jpeg;base64,{{SHOT_DNS}}" alt="Network settings showing Private DNS set to dns.quad9.net"><figcaption>Quad9 Private DNS on the emulator</figcaption></figure>
+  </div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card"><h3>Tor Browser preinstalled</h3>The official, unmodified app from the <a href="https://www.torproject.org/">Tor Project</a>.</div>
+    <div class="card"><h3>No Google apps by default</h3>Google apps stay your own choice.</div>
   </div>
   <p class="note">UnknownOS does not guarantee complete privacy or anonymity. UnknownOS is not affiliated with or endorsed by the Tor Project.</p>
 </section>
