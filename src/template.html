@@ -104,7 +104,7 @@
 
 <section id="contributors" style="text-align:center">
   <h2>Contributors</h2>
-  <canvas id="cloud" role="img" aria-label="UnknownOS logo made of contributor names" style="width:100%;display:block;margin-bottom:24px"></canvas>
+  <img src="data:image/webp;base64,{{CONTRIB}}" alt="UnknownOS logo surrounded by contributor names" width="1600" height="1600" style="width:100%;max-width:640px;height:auto;display:block;margin:0 auto 24px">
   <div class="grid">
     <div class="card"><h3>frs49</h3>Founder and developer</div>
     <div class="card"><h3>Claude</h3>AI assistant (Anthropic)</div>
@@ -116,52 +116,6 @@
   UnknownOS is an unofficial project, not affiliated with or endorsed by LineageOS or Google.<br>
   Based on LineageOS and the Android Open Source Project.
 </footer>
-
-<script>
-// Add new contributors here; the logo is rebuilt from this list.
-const NAMES = ["frs49", "Claude"];
-function drawCloud() {
-  const c = document.getElementById("cloud");
-  const w = c.clientWidth, h = w * 0.8, r = window.devicePixelRatio || 1;
-  c.width = w * r; c.height = h * r;
-  const ctx = c.getContext("2d"); ctx.scale(r, r);
-  const size = Math.max(4.5, w / 125);
-  ctx.font = "bold " + size + "px monospace"; ctx.textBaseline = "top";
-  let seed = 49;
-  const rand = n => (seed = (seed * 16807) % 2147483647) % n;
-  const symbols = "#$&*<>=+-?/01XZ";
-  for (let y = 0; y < h; y += size) {
-    for (let x = -rand(30); x < w; ) {
-      const isName = rand(3) > 0;
-      const word = isName ? NAMES[rand(NAMES.length)] : symbols[rand(symbols.length)] + symbols[rand(symbols.length)];
-      ctx.fillStyle = !isName ? "#5a5a6a" : ["#00e6e6", "#ff003c", "#ffffff"][rand(3)];
-      ctx.fillText(word, x, y);
-      x += ctx.measureText(word + " ").width;
-    }
-  }
-  const mask = document.createElement("canvas");
-  mask.width = c.width; mask.height = c.height;
-  const m = mask.getContext("2d"); m.scale(r, r);
-  m.textAlign = "center"; m.textBaseline = "middle"; m.fillStyle = "#fff";
-  m.font = "bold 100px monospace";
-  const fs = Math.min(100 * w * 0.96 / (m.measureText("Unknown").width + 60), h * 0.45);
-  m.font = "bold " + fs + "px monospace";
-  m.letterSpacing = fs * 0.1 + "px";
-  for (const [t, y] of [["Unknown", h * 0.28], ["OS", h * 0.73]]) {
-    m.save(); m.translate(w / 2 + fs * 0.05, y); m.scale(1, 1.45); m.fillText(t, 0, 0); m.restore();
-  }
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.globalCompositeOperation = "destination-in";
-  ctx.drawImage(mask, 0, 0);
-  // faint solid letters behind the names keep the logo readable on small screens
-  ctx.globalCompositeOperation = "destination-over"; ctx.globalAlpha = 0.28;
-  ctx.drawImage(mask, 0, 0);
-  ctx.globalAlpha = 1;
-}
-let lastWidth = 0;
-addEventListener("resize", () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; drawCloud(); } });
-lastWidth = innerWidth; drawCloud();
-</script>
 
 </body>
 </html>
