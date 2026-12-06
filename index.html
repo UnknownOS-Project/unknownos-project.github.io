@@ -58,7 +58,7 @@
   .apps input:focus-visible + label { border-color:var(--cyan); }
   .apps label::before { content:"Pause"; }
   .apps input:checked + label::before { content:"Play"; }
-  .apps:has(input:checked) .track, .marquee:hover .track { animation-play-state:paused; }
+  .apps:has(input:checked) .track { animation-play-state:paused; }
   @keyframes roll { to { transform:translateX(-50%); } }
   @media (prefers-reduced-motion:reduce) { .track { animation:none; margin:0 auto; flex-wrap:wrap; justify-content:center; width:auto; } .track .app:nth-child(n+11) { display:none; } .apps label, .apps input { display:none; } }
 </style>
