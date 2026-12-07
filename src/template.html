@@ -3,38 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{{FAVICON}}">
+<link rel="icon" type="image/png" href="data:image/png;base64,{{FAVICON}}">
 <title>UnknownOS — unofficial LineageOS-based ROM</title>
 <style>
-  :root { --cyan:#00e6e6; --red:#ff003c; --text:#e8e8ee; --dim:#9a9aa8; --card:#0d0d12; --line:#22222c; }
+  :root { --green:#39ff14; --dark:#0f8a3c; --warn:#ffb000; --text:#e8e8ee; --dim:#9a9aa8; --card:#0d0d12; --line:#22222c; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { scroll-behavior:smooth; }
   body { background:#000; color:var(--text); font:16px/1.6 system-ui, sans-serif; }
   h1, h2, .mono { font-family:ui-monospace, "DejaVu Sans Mono", Menlo, monospace; }
   section { max-width:900px; margin:0 auto; padding:72px 20px; }
   h2 { font-size:1.6rem; margin-bottom:24px; }
-  h2::before { content:"> "; color:var(--cyan); }
+  h2::before { content:"> "; color:var(--green); }
   .hero { min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-  h1 { font-size:clamp(2.2rem, 11vw, 5.5rem); text-shadow:-3px 0 var(--cyan), 3px 0 var(--red); position:relative; }
-  h1::before, h1::after { content:attr(data-text); position:absolute; inset:0; opacity:0; }
-  h1::before { color:var(--cyan); animation:slice 4s steps(1) infinite; }
-  h1::after { color:var(--red); animation:slice 4s steps(1) .13s infinite; }
-  @keyframes slice {
-    0%, 100% { opacity:0; }
-    88% { opacity:1; clip-path:inset(15% 0 60% 0); transform:translateX(-9px); }
-    92% { opacity:1; clip-path:inset(62% 0 12% 0); transform:translateX(10px); }
-    96% { opacity:0; }
-  }
+  h1 { font-size:clamp(2.2rem, 11vw, 5.5rem); text-shadow:0 0 18px rgba(57,255,20,.55), 0 0 4px rgba(57,255,20,.8); }
+  .hero { position:relative; overflow:hidden; }
+  .hero > *:not(canvas) { position:relative; }
+  #rain { position:absolute; inset:0; width:100%; height:100%; opacity:.45; pointer-events:none; }
   .hero p { color:var(--dim); margin:16px 0 32px; max-width:520px; }
-  .badge { border:1px solid var(--line); border-radius:99px; padding:4px 14px; font-size:.8rem; color:var(--cyan); margin-bottom:24px; }
-  .btn { display:inline-block; padding:14px 34px; border:1px solid var(--cyan); border-radius:8px; color:var(--text); text-decoration:none; font-weight:600; box-shadow:4px 4px 0 var(--red); }
-  .btn:hover, .btn:focus-visible { background:var(--cyan); color:#000; }
+  .badge { border:1px solid var(--line); border-radius:99px; padding:4px 14px; font-size:.8rem; color:var(--green); margin-bottom:24px; }
+  .btn { display:inline-block; padding:14px 34px; border:1px solid var(--green); border-radius:8px; color:var(--text); text-decoration:none; font-weight:600; box-shadow:4px 4px 0 var(--dark); }
+  .btn:hover, .btn:focus-visible { background:var(--green); color:#000; }
   .note { font-size:.85rem; color:var(--dim); margin-top:18px; }
   .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
-  .card h3 { color:var(--cyan); font-size:1rem; margin-bottom:6px; }
+  .card h3 { color:var(--green); font-size:1rem; margin-bottom:6px; }
   video { width:100%; border:1px solid var(--line); border-radius:12px; margin-bottom:16px; display:block; }
-  .shots { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:20px; }
+  .shots { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:20px; }
   @media (max-width:700px) { .shots { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; } }
   figure { margin:0; min-width:0; text-align:center; align-self:center; }
   figure img { width:100%; border:1px solid var(--line); border-radius:24px; display:block; }
@@ -43,10 +37,10 @@
   figcaption { color:var(--dim); font-size:.85rem; margin-top:8px; }
   ol, ul { padding-left:22px; }
   li { margin-bottom:8px; }
-  a { color:var(--cyan); }
-  .warn { border-left:3px solid var(--red); padding:12px 16px; background:var(--card); margin-bottom:20px; }
+  a { color:var(--green); }
+  .warn { border-left:3px solid var(--warn); padding:12px 16px; background:var(--card); margin-bottom:20px; }
   footer { border-top:1px solid var(--line); text-align:center; color:var(--dim); font-size:.85rem; padding:32px 20px; }
-  @media (prefers-reduced-motion:reduce) { h1::before, h1::after { animation:none; } html { scroll-behavior:auto; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   .apps { max-width:none; padding-left:0; padding-right:0; text-align:center; overflow:hidden; }
   .apps h2 { padding:0 20px; }
   .marquee { overflow:hidden; padding:8px 0 24px; -webkit-mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
@@ -55,41 +49,42 @@
   .app img { width:76px; height:76px; margin:0 auto; border-radius:50%; border:1px solid var(--line); }
   .apps input { position:absolute; opacity:0; }
   .apps label { display:inline-block; cursor:pointer; border:1px solid var(--line); border-radius:99px; padding:4px 16px; font-size:.8rem; color:var(--dim); }
-  .apps input:focus-visible + label { border-color:var(--cyan); }
+  .apps input:focus-visible + label { border-color:var(--green); }
   .apps label::before { content:"Pause"; }
   .apps input:checked + label::before { content:"Play"; }
   .apps:has(input:checked) .track { animation-play-state:paused; }
   @keyframes roll { to { transform:translateX(-50%); } }
-  @media (prefers-reduced-motion:reduce) { .track { animation:none; margin:0 auto; flex-wrap:wrap; justify-content:center; width:auto; } .track .app:nth-child(n+11) { display:none; } .apps label, .apps input { display:none; } }
+  @media (prefers-reduced-motion:reduce) { .track { animation:none; margin:0 auto; flex-wrap:wrap; justify-content:center; width:auto; } .track .app:nth-child(n+10) { display:none; } .apps label, .apps input { display:none; } }
 </style>
 </head>
 <body>
 
 <section class="hero">
+  <canvas id="rain" aria-hidden="true"></canvas>
   <span class="badge">In development</span>
-  <h1 data-text="UnknownOS">UnknownOS</h1>
-  <p>An unofficial, open-source custom ROM based on LineageOS 24.0 (Android 17). First target: Google Pixel 8.</p>
+  <h1>UnknownOS</h1>
+  <p>An unofficial, open-source custom ROM based on LineageOS 24.0 (Android 17). Being tested on the Google Pixel 8.</p>
   <a class="btn" href="#download">Download</a>
   <p class="note"><a href="#features">Scroll to explore</a></p>
 </section>
 
 <section id="features">
   <h2>Features</h2>
-  <video src="data:video/mp4;base64,{{VIDEO}}" autoplay muted loop playsinline></video>
+  <video src="data:video/mp4;base64,{{VIDEO}}" poster="data:image/jpeg;base64,{{POSTER}}" autoplay muted loop playsinline></video>
   <div class="grid">
-    <div class="card"><h3>Glitch boot animation</h3>Scrambled symbols unlock into the UnknownOS name.</div>
-    <div class="card"><h3>Custom wallpaper</h3>Pure black with cyan and red glitch lines.</div>
+    <div class="card"><h3>Unknown Rain</h3>Our own look: green characters fall on pure black and form the UnknownOS name, from the boot animation to the app icons.</div>
+    <div class="card"><h3>Custom wallpaper</h3>Calm Unknown Rain on pure black, on the home and lock screen.</div>
     <div class="card"><h3>Dark by default</h3>Dark mode out of the box, as in LineageOS.</div>
-    <div class="card"><h3>No Google apps bundled</h3>A clean system. Add-on GApps support is planned and not yet tested.</div>
+    <div class="card"><h3>No Google apps bundled</h3>A clean system. Google apps are an optional add-on, see below.</div>
   </div>
 </section>
 
 <section id="apps" class="apps">
   <h2>Our apps</h2>
-  <p style="margin-bottom:32px;padding:0 20px">The same sliced look across UnknownOS.</p>
-  <div class="marquee"><div class="track" role="img" aria-label="UnknownOS, U Phone, U Messages, U Contacts, U Browser, U Files, U Gallery, U Settings, U Music and U Cam icons"><figure class="app"><img src="data:image/svg+xml;base64,{{FAVICON}}" alt="" width="76" height="76"><figcaption>UnknownOS</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_PHONE}}" alt="" width="76" height="76"><figcaption>U Phone</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_MESSAGES}}" alt="" width="76" height="76"><figcaption>U Messages</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_CONTACTS}}" alt="" width="76" height="76"><figcaption>U Contacts</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_BROWSER}}" alt="" width="76" height="76"><figcaption>U Browser</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_FILES}}" alt="" width="76" height="76"><figcaption>U Files</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_GALLERY}}" alt="" width="76" height="76"><figcaption>U Gallery</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_SETTINGS}}" alt="" width="76" height="76"><figcaption>U Settings</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_MUSIC}}" alt="" width="76" height="76"><figcaption>U Music</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_CAM}}" alt="" width="76" height="76"><figcaption>U Cam</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{FAVICON}}" alt="" width="76" height="76"><figcaption>UnknownOS</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_PHONE}}" alt="" width="76" height="76"><figcaption>U Phone</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_MESSAGES}}" alt="" width="76" height="76"><figcaption>U Messages</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_CONTACTS}}" alt="" width="76" height="76"><figcaption>U Contacts</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_BROWSER}}" alt="" width="76" height="76"><figcaption>U Browser</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_FILES}}" alt="" width="76" height="76"><figcaption>U Files</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_GALLERY}}" alt="" width="76" height="76"><figcaption>U Gallery</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_SETTINGS}}" alt="" width="76" height="76"><figcaption>U Settings</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_MUSIC}}" alt="" width="76" height="76"><figcaption>U Music</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_CAM}}" alt="" width="76" height="76"><figcaption>U Cam</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{FAVICON}}" alt="" width="76" height="76"><figcaption>UnknownOS</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_PHONE}}" alt="" width="76" height="76"><figcaption>U Phone</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_MESSAGES}}" alt="" width="76" height="76"><figcaption>U Messages</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_CONTACTS}}" alt="" width="76" height="76"><figcaption>U Contacts</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_BROWSER}}" alt="" width="76" height="76"><figcaption>U Browser</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_FILES}}" alt="" width="76" height="76"><figcaption>U Files</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_GALLERY}}" alt="" width="76" height="76"><figcaption>U Gallery</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_SETTINGS}}" alt="" width="76" height="76"><figcaption>U Settings</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_MUSIC}}" alt="" width="76" height="76"><figcaption>U Music</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_CAM}}" alt="" width="76" height="76"><figcaption>U Cam</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{FAVICON}}" alt="" width="76" height="76"><figcaption>UnknownOS</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_PHONE}}" alt="" width="76" height="76"><figcaption>U Phone</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_MESSAGES}}" alt="" width="76" height="76"><figcaption>U Messages</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_CONTACTS}}" alt="" width="76" height="76"><figcaption>U Contacts</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_BROWSER}}" alt="" width="76" height="76"><figcaption>U Browser</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_FILES}}" alt="" width="76" height="76"><figcaption>U Files</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_GALLERY}}" alt="" width="76" height="76"><figcaption>U Gallery</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_SETTINGS}}" alt="" width="76" height="76"><figcaption>U Settings</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_MUSIC}}" alt="" width="76" height="76"><figcaption>U Music</figcaption></figure><figure class="app"><img src="data:image/svg+xml;base64,{{ICON_CAM}}" alt="" width="76" height="76"><figcaption>U Cam</figcaption></figure></div></div>
+  <p style="margin-bottom:32px;padding:0 20px">The same Unknown Rain look across UnknownOS.</p>
+  <div class="marquee"><div class="track" role="img" aria-label="UnknownOS, U Phone, U Messages, U Contacts, U Browser, U Files, U Gallery, U Settings and U Cam icons"><figure class="app"><img src="data:image/jpeg;base64,{{ICON_UNKNOWNOS}}" alt="" width="76" height="76"><figcaption>UnknownOS</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_PHONE}}" alt="" width="76" height="76"><figcaption>U Phone</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_MESSAGES}}" alt="" width="76" height="76"><figcaption>U Messages</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_CONTACTS}}" alt="" width="76" height="76"><figcaption>U Contacts</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_BROWSER}}" alt="" width="76" height="76"><figcaption>U Browser</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_FILES}}" alt="" width="76" height="76"><figcaption>U Files</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_GALLERY}}" alt="" width="76" height="76"><figcaption>U Gallery</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_SETTINGS}}" alt="" width="76" height="76"><figcaption>U Settings</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_CAM}}" alt="" width="76" height="76"><figcaption>U Cam</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_UNKNOWNOS}}" alt="" width="76" height="76"><figcaption>UnknownOS</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_PHONE}}" alt="" width="76" height="76"><figcaption>U Phone</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_MESSAGES}}" alt="" width="76" height="76"><figcaption>U Messages</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_CONTACTS}}" alt="" width="76" height="76"><figcaption>U Contacts</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_BROWSER}}" alt="" width="76" height="76"><figcaption>U Browser</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_FILES}}" alt="" width="76" height="76"><figcaption>U Files</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_GALLERY}}" alt="" width="76" height="76"><figcaption>U Gallery</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_SETTINGS}}" alt="" width="76" height="76"><figcaption>U Settings</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_CAM}}" alt="" width="76" height="76"><figcaption>U Cam</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_UNKNOWNOS}}" alt="" width="76" height="76"><figcaption>UnknownOS</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_PHONE}}" alt="" width="76" height="76"><figcaption>U Phone</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_MESSAGES}}" alt="" width="76" height="76"><figcaption>U Messages</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_CONTACTS}}" alt="" width="76" height="76"><figcaption>U Contacts</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_BROWSER}}" alt="" width="76" height="76"><figcaption>U Browser</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_FILES}}" alt="" width="76" height="76"><figcaption>U Files</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_GALLERY}}" alt="" width="76" height="76"><figcaption>U Gallery</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_SETTINGS}}" alt="" width="76" height="76"><figcaption>U Settings</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_CAM}}" alt="" width="76" height="76"><figcaption>U Cam</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_UNKNOWNOS}}" alt="" width="76" height="76"><figcaption>UnknownOS</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_PHONE}}" alt="" width="76" height="76"><figcaption>U Phone</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_MESSAGES}}" alt="" width="76" height="76"><figcaption>U Messages</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_CONTACTS}}" alt="" width="76" height="76"><figcaption>U Contacts</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_BROWSER}}" alt="" width="76" height="76"><figcaption>U Browser</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_FILES}}" alt="" width="76" height="76"><figcaption>U Files</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_GALLERY}}" alt="" width="76" height="76"><figcaption>U Gallery</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_SETTINGS}}" alt="" width="76" height="76"><figcaption>U Settings</figcaption></figure><figure class="app"><img src="data:image/jpeg;base64,{{ICON_CAM}}" alt="" width="76" height="76"><figcaption>U Cam</figcaption></figure></div></div>
   <input type="checkbox" id="stop"><label for="stop" aria-label="Pause or play the animation"></label>
-  <p class="note" style="padding:0 20px">Based on the open source Phone, Messaging, Contacts, Files, Gallery, Settings and Music apps of Android and LineageOS, on LineageOS's Jelly browser, and on GrapheneOS Camera (MIT) for U Cam. UnknownOS is not affiliated with or endorsed by GrapheneOS.</p>
+  <p class="note" style="padding:0 20px">Based on the open source Phone, Messaging, Contacts, Files, Gallery and Settings apps of Android and LineageOS, on LineageOS's Jelly browser, and on GrapheneOS Camera (MIT) for U Cam. UnknownOS is not affiliated with or endorsed by GrapheneOS.</p>
 </section>
 
 <section id="privacy">
@@ -97,11 +92,11 @@
   <p style="margin-bottom:16px"><span class="badge">Coming with the first zip</span></p>
   <div class="split">
     <div class="card"><h3>Private DNS</h3>Encrypted DNS through <a href="https://quad9.net/">Quad9</a>, a non-profit, set up out of the box. You can change it in Settings.</div>
-    <figure><img src="data:image/jpeg;base64,{{SHOT_DNS}}" alt="Network settings showing Private DNS set to dns.quad9.net"><figcaption>Quad9 Private DNS on the emulator</figcaption></figure>
+    <figure><img src="data:image/jpeg;base64,{{SHOT_DNS}}" alt="Network settings showing Private DNS set to dns.quad9.net"><figcaption>Quad9 Private DNS on the Pixel 8</figcaption></figure>
   </div>
   <div class="split" style="margin-top:20px">
     <div class="card"><h3>Tor Browser preinstalled</h3>The official, unmodified app from the <a href="https://www.torproject.org/">Tor Project</a>.</div>
-    <figure><img src="data:image/jpeg;base64,{{SHOT_TOR}}" alt="Tor Browser running on the UnknownOS emulator"><figcaption>Tor Browser on the emulator</figcaption></figure>
+    <figure><img src="data:image/jpeg;base64,{{SHOT_TOR}}" alt="Tor Browser running on UnknownOS on the Pixel 8"><figcaption>Tor Browser on the Pixel 8</figcaption></figure>
   </div>
   <div style="margin-top:20px">
     <div class="card"><h3>U Browser</h3>Based on LineageOS's Jelly browser. Search, home page and search suggestions use <a href="https://duckduckgo.com/">DuckDuckGo</a> by default. You can change this in the browser settings.</div>
@@ -120,23 +115,22 @@
   <h2>System updates</h2>
   <div class="split">
     <div>
-      <div class="card"><h3>No OTA updates yet</h3>The updater shows "OTA system coming soon" and does not check for updates online.</div>
-      <div class="card" style="margin-top:16px"><h3>Why not yet?</h3>There is no public release to update from. Over-the-air updates also need our own signing keys, a place to host the builds and testing on a real Pixel 8.</div>
-      <div class="card" style="margin-top:16px"><h3>Local update</h3>The option to install an update from a zip file is still in the app. It has not been tested on UnknownOS yet.</div>
+      <div class="card"><h3>No OTA updates yet</h3>The updater does not check for updates online. When it has no update in its list, it shows "OTA system coming soon".</div>
+      <div class="card" style="margin-top:16px"><h3>Why not yet?</h3>There is no public release to update from. Over-the-air updates also need a place to host the builds.</div>
+      <div class="card" style="margin-top:16px"><h3>Local update</h3>Install an update from a zip file in the updater. Tested on the Pixel 8: data and add-on Google apps are kept.</div>
     </div>
-    <figure><img src="data:image/jpeg;base64,{{SHOT_UPDATER}}" alt="UnknownOS updater showing OTA system coming soon"><figcaption>System updates on the emulator</figcaption></figure>
+    <figure><img src="data:image/jpeg;base64,{{SHOT_UPDATER}}" alt="UnknownOS updater on the Pixel 8 with an installed local update and the Install local update option"><figcaption>A local update installed on the Pixel 8</figcaption></figure>
   </div>
 </section>
 
 <section id="preview">
   <h2>Screenshots</h2>
   <div class="shots">
-    <figure><img src="data:image/jpeg;base64,{{SHOT_BOOT}}" alt="UnknownOS boot animation"><figcaption>Boot animation</figcaption></figure>
-    <figure><img src="data:image/jpeg;base64,{{SHOT_WELCOME}}" alt="UnknownOS welcome screen"><figcaption>Setup welcome screen</figcaption></figure>
-    <figure><img src="data:image/jpeg;base64,{{SHOT_HOME}}" alt="UnknownOS home screen with the U Gallery, U Music and U Settings apps and the U Phone, U Messages, U Contacts, U Browser and U Cam apps in the dock"><figcaption>Home screen with U apps</figcaption></figure>
+    <figure><img src="data:image/jpeg;base64,{{SHOT_BOOT}}" alt="UnknownOS boot animation: green Unknown Rain characters around the UnknownOS name"><figcaption>Boot animation</figcaption></figure>
+    <figure><img src="data:image/jpeg;base64,{{SHOT_HOME}}" alt="UnknownOS home screen on the Pixel 8 with the Unknown Rain wallpaper, the U Gallery, U Files and U Settings apps and the U Phone, U Messages, U Contacts, U Browser and U Cam apps in the dock"><figcaption>Home screen with U apps</figcaption></figure>
     <figure><img src="data:image/jpeg;base64,{{SHOT_ABOUT}}" alt="About phone showing the UnknownOS version"><figcaption>About phone</figcaption></figure>
   </div>
-  <p class="note" style="text-align:center">Captured on the Android emulator.</p>
+  <p class="note" style="text-align:center">Captured on the Google Pixel 8. The boot animation is a frame of the animation file itself.</p>
 </section>
 
 <section id="install">
@@ -157,7 +151,7 @@
     <li><a href="https://nikgapps.com/downloads">NikGapps</a>: several sizes. In the Android 17 release of November 19, 2026, <strong>Core, CoreGo, Basic and Go</strong> do not include Google's setup wizard; <strong>Omni, Stock and Full</strong> do. Stock and Full also include Pixel Launcher. Check the app list of the release you download.</li>
     <li><a href="https://gitlab.com/MindTheGapps/vendor_gapps">MindTheGapps</a>: the package LineageOS users commonly choose.</li>
   </ul>
-  <div class="warn" style="margin-top:16px"><strong>Tested with:</strong> nothing yet. The exact package and version will be listed here after testing. GApps are third-party software; install them at your own risk.</div>
+  <div class="warn" style="margin-top:16px"><strong>Tested with:</strong> NikGapps <strong>Core</strong>, Android 17 release of November 19, 2026, on the Pixel 8: installed from recovery before the first boot, and kept after a local update. Other packages are not tested. GApps are third-party software; install them at your own risk.</div>
 </section>
 
 <section id="download" style="text-align:center">
@@ -182,5 +176,33 @@
   Based on LineageOS and the Android Open Source Project.
 </footer>
 
+<script>
+/* Unknown Rain behind the title: own glyphs (0/1, hex, symbols). Off with reduced motion. */
+(() => {
+  const c = document.getElementById("rain"), x = c.getContext("2d");
+  const G = "01ABCDEF#$&*<>=+?/XZ", S = 18;
+  let cols = [], still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size() {
+    c.width = c.offsetWidth; c.height = c.offsetHeight;
+    cols = Array.from({length: Math.ceil(c.width / S)}, () => ({y: Math.random() * c.height / S, v: .15 + Math.random() * .25}));
+    x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height);
+    for (let i = 0; i < 60; i++) draw();   /* start with rain already on screen */
+  }
+  function step() { draw(); if (!still) requestAnimationFrame(step); }
+  function draw() {
+    x.fillStyle = "rgba(0,0,0,.08)"; x.fillRect(0, 0, c.width, c.height);
+    x.font = "bold " + (S - 2) + "px ui-monospace, 'DejaVu Sans Mono', monospace";
+    cols.forEach((k, i) => {
+      const r = Math.floor(k.y);
+      x.fillStyle = "#c8ffc8"; x.fillText(G[(i * 7 + r * 3) % G.length], i * S, r * S);
+      x.fillStyle = "#39ff14"; x.fillText(G[(i * 5 + r) % G.length], i * S, (r - 1) * S);
+      k.y += k.v;
+      if (k.y * S > c.height + 200) { k.y = Math.random() * -20; k.v = .15 + Math.random() * .25; }
+    });
+  }
+  size(); addEventListener("resize", size);
+  if (!still) step();
+})();
+</script>
 </body>
 </html>
