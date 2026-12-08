@@ -28,7 +28,7 @@
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
   .card h3 { color:var(--green); font-size:1rem; margin-bottom:6px; }
   video { width:100%; border:1px solid var(--line); border-radius:12px; margin-bottom:16px; display:block; }
-  .shots { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:20px; }
+  .shots { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:20px; }
   @media (max-width:700px) { .shots { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; } }
   figure { margin:0; min-width:0; text-align:center; align-self:center; }
   figure img { width:100%; border:1px solid var(--line); border-radius:24px; display:block; }
@@ -127,6 +127,7 @@
   <h2>Screenshots</h2>
   <div class="shots">
     <figure><img src="data:image/jpeg;base64,{{SHOT_BOOT}}" alt="UnknownOS boot animation: green Unknown Rain characters around the UnknownOS name"><figcaption>Boot animation</figcaption></figure>
+    <figure><img src="data:image/jpeg;base64,{{SHOT_LOCK}}" alt="UnknownOS lock screen on the Pixel 8: a small green clock and the date at the top left, the UnknownOS name in the middle of the Unknown Rain wallpaper"><figcaption>Lock screen</figcaption></figure>
     <figure><img src="data:image/jpeg;base64,{{SHOT_HOME}}" alt="UnknownOS home screen on the Pixel 8 with the Unknown Rain wallpaper, the U Gallery, U Files and U Settings apps and the U Phone, U Messages, U Contacts, U Browser and U Cam apps in the dock"><figcaption>Home screen with U apps</figcaption></figure>
     <figure><img src="data:image/jpeg;base64,{{SHOT_ABOUT}}" alt="About phone showing the UnknownOS version"><figcaption>About phone</figcaption></figure>
   </div>
